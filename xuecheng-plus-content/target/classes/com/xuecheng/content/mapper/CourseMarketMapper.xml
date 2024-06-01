@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xuecheng.content.mapper.CourseMarketMapper">
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.xuecheng.content.model.CourseMarket">
+        <result column="original_price" property="originalPrice" />
+        <result column="valid_days" property="validDays" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id,charge,price,original_price,qq,wechat,phone,valid_days
+    </sql>
+
+    <!-- 根据机构id [审核状态、课程名称、发布状态、分页]查询course_base表 -->
+    <select id="selectById" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from
+        	`course_market`
+        where
+        	`id` = #{id};
+    </select>
+
+    <!-- 保存课程信息 -->
+    	<insert id="insertCourseMarket" parameterType="com.xuecheng.content.model.CourseMarket" >
+    		insert into
+    		`course_market`
+    		<trim prefix="(" suffix=")" suffixOverrides=",">
+    			<if test="id!=null">`id`,</if>
+    			<if test="charge!=null and charge.trim()!='' ">`charge`,</if>
+    			<if test="price!=null ">`price`,</if>
+    			<if test="originalPrice!=null  ">`original_price`,</if>
+    			<if test="qq!=null and qq.trim()!='' ">`qq`,</if>
+    			<if test="wechat!=null and wechat.trim()!='' ">`wechat`,</if>
+    			<if test="phone!=null and phone.trim()!='' ">`phone`,</if>
+    			<if test="validDays!=null">`valid_days`,</if>
+    		</trim>
+    		values
+    		<trim prefix="(" suffix=")" suffixOverrides=",">
+    			<if test="id!=null">#{id},</if>
+    			<if test="charge!=null and charge.trim()!='' ">#{charge},</if>
+    			<if test="price!=null ">#{price},</if>
+    			<if test="originalPrice!=null  ">#{originalPrice},</if>
+    			<if test="qq!=null and qq.trim()!='' ">#{qq},</if>
+    			<if test="wechat!=null and wechat.trim()!='' ">#{wechat},</if>
+    			<if test="phone!=null and phone.trim()!='' ">#{phone},</if>
+    			<if test="validDays!=null">#{validDays},</if>
+    		</trim>
+    	</insert>
+
+    	<!--更新课程营销信息-->
+        	<update id="updateById"
+        			parameterType="com.xuecheng.content.model.CourseMarket">
+        		update 	`course_market`
+        		<set>
+        			<if test="charge!=null and charge.trim()!='' ">`charge`=#{charge},</if>
+        			<if test="price!=null ">`price`=#{price},</if>
+        			<if test="originalPrice!=null  ">`original_price`=#{originalPrice},</if>
+        			<if test="qq!=null and qq.trim()!='' ">`qq`=#{qq},</if>
+        			<if test="wechat!=null and wechat.trim()!='' ">`wechat`=#{wechat},</if>
+        			<if test="phone!=null and phone.trim()!='' ">`phone`=#{phone},</if>
+        			<if test="validDays!=null">`valid_days`=#{validDays},</if>
+        		</set>
+        		<trim prefix = "where" prefixOverrides = "and">
+        			<if test="id!=null">`id` = #{id}</if>
+        		</trim >
+        	</update>
+
+        	<!--删除课程基础信息-->
+            <delete id="deleteByIds">
+                delete from
+                `course_market`
+                <trim prefix="where">
+                    <if test="ids != null and ids.length > 0 ">`id` in
+                        <foreach collection="ids" item="id" index="index" open="(" close=")" separator=",">#{id}</foreach>
+                    </if>
+                </trim>
+            </delete>
+</mapper>

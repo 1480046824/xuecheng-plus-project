@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xuecheng.content.mapper.CourseBaseInfoMapper">
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.xuecheng.content.model.CourseBase">
+        <result column="company_id" property="companyId"/>
+        <result column="company_name" property="companyName"/>
+        <result column="create_date" property="createDate"/>
+        <result column="change_date" property="changeDate"/>
+        <result column="create_people" property="createPeople"/>
+        <result column="change_people" property="changePeople"/>
+        <result column="audit_status" property="auditStatus"/>
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+       id,company_id,company_name,name,users,tags,mt,st,grade,teachmode,description,pic,create_date,change_date,create_people,change_people,audit_status,status
+    </sql>
+
+
+    <!-- 根据机构id [审核状态、课程名称、发布状态、分页]查询course_base表 -->
+    <select id="selectList" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from
+        `course_base`
+        <trim prefix="where" prefixOverrides="and">
+            <if test="companyId!=null">and `company_id` = #{companyId}</if>
+            <if test="qcp != null and qcp.auditStatus!=null and qcp.auditStatus.trim()!='' ">and `audit_status` = #{qcp.auditStatus}
+            </if>
+            <if test="qcp != null and qcp.courseName!=null and qcp.courseName.trim()!='' ">and `name` like '%${qcp.courseName}%'</if>
+            <if test="qcp != null and qcp.publishStatus!=null and qcp.publishStatus.trim()!='' ">and `status` = #{qcp.publishStatus}
+            </if>
+        </trim>
+        <trim prefix="limit" suffixOverrides=",">
+            <if test="pageParams.pageNo!=null">#{pageParams.pageNo},</if>
+            <if test="pageParams.pageSize!=null">#{pageParams.pageSize},</if>
+        </trim>
+    </select>
+
+    <!--查询表总条数 -->
+    <select id="selectCount" resultType="long">
+        select count(1) from `course_base`
+        <trim prefix="where" prefixOverrides="and">
+            <if test="companyId!=null">and `company_id` = #{companyId}</if>
+            <if test="qcp != null and qcp.auditStatus!=null and qcp.auditStatus.trim()!='' ">and `audit_status` = #{qcp.auditStatus}
+            </if>
+            <if test="qcp != null and qcp.courseName!=null and qcp.courseName.trim()!='' ">and `name` like '%${qcp.courseName}%'</if>
+            <if test="qcp != null and qcp.publishStatus!=null and qcp.publishStatus.trim()!='' ">and `status` = #{qcp.publishStatus}
+            </if>
+        </trim>
+    </select>
+
+    <!-- 根据id查询id -->
+    <select id="selectIdByCompanyId" resultType="java.lang.Long">
+        select
+        id
+        from
+        `course_base`
+        <trim prefix="where" prefixOverrides="and">
+            <if test="companyId!=null">and `company_id` = #{companyId}</if>
+        </trim>
+    </select>
+
+    <!-- 保存user -->
+    <insert id="insertCourse" parameterType="com.xuecheng.content.model.CourseBase" useGeneratedKeys="true"
+            keyProperty="id">
+        insert into
+        `course_base`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id!=null">`id`,</if>
+            <if test="companyId!=null">`company_id`,</if>
+            <if test="companyName!=null and companyName.trim()!='' ">`company_name`,</if>
+            <if test="name!=null and name.trim()!='' ">`name`,</if>
+            <if test="users!=null and users.trim()!='' ">`users`,</if>
+            <if test="tags!=null and tags.trim()!='' ">`tags`,</if>
+            <if test="mt!=null and mt.trim()!='' ">`mt`,</if>
+            <if test="st!=null and st.trim()!='' ">`st`,</if>
+            <if test="grade!=null and grade.trim()!='' ">`grade`,</if>
+            <if test="teachmode!=null and teachmode.trim()!='' ">`teachmode`,</if>
+            <if test="description!=null and description.trim()!='' ">`description`,</if>
+            <if test="pic!=null and pic.trim()!='' ">`pic`,</if>
+            <if test="createDate!=null ">`create_date`,</if>
+            <if test="changeDate!=null">`change_date`,</if>
+            <if test="createPeople!=null and createPeople.trim()!='' ">`create_people`,</if>
+            <if test="changePeople!=null and changePeople.trim()!='' ">`change_people`,</if>
+            <if test="auditStatus!=null and auditStatus.trim()!='' ">`audit_status`,</if>
+            <if test="status!=null and status.trim()!='' ">`status`,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id!=null">#{id},</if>
+            <if test="companyId!=null">#{companyId},</if>
+            <if test="companyName!=null and companyName.trim()!='' ">#{companyName},</if>
+            <if test="name!=null and name.trim()!='' ">#{name},</if>
+            <if test="users!=null and users.trim()!='' ">#{users},</if>
+            <if test="tags!=null and tags.trim()!='' ">#{tags},</if>
+            <if test="mt!=null and mt.trim()!='' ">#{mt},</if>
+            <if test="st!=null and st.trim()!='' ">#{st},</if>
+            <if test="grade!=null and grade.trim()!='' ">#{grade},</if>
+            <if test="teachmode!=null and teachmode.trim()!='' ">#{teachmode},</if>
+            <if test="description!=null and description.trim()!='' ">#{description},</if>
+            <if test="pic!=null and pic.trim()!='' ">#{pic},</if>
+            <if test="createDate!=null ">#{createDate},</if>
+            <if test="changeDate!=null">#{changeDate},</if>
+            <if test="createPeople!=null and createPeople.trim()!='' ">#{createPeople},</if>
+            <if test="changePeople!=null and changePeople.trim()!='' ">#{changePeople},</if>
+            <if test="auditStatus!=null and auditStatus.trim()!='' ">#{auditStatus},</if>
+            <if test="status!=null and status.trim()!='' ">#{status},</if>
+        </trim>
+    </insert>
+
+    <!-- 根据课程id查询course_base表 -->
+    <select id="selectById" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from
+        `course_base`
+        <trim prefix="where" prefixOverrides="and">
+            <if test="id!=null">and `id` = #{id}</if>
+        </trim>
+    </select>
+
+    <!--更新信息-->
+    <update id="updateById">
+        update `course_base`
+        <set>
+            <if test="companyId!=null">`company_id`=#{companyId},</if>
+            <if test="companyName!=null and companyName.trim()!='' ">`company_name`=#{companyName},</if>
+            <if test="name!=null and name.trim()!='' ">`name`=#{name},</if>
+            <if test="users!=null and users.trim()!='' ">`users`=#{users},</if>
+            <if test="tags!=null and tags.trim()!='' ">`tags`=#{tags},</if>
+            <if test="mt!=null and mt.trim()!='' ">`mt`=#{mt},</if>
+            <if test="st!=null and st.trim()!='' ">`st`=#{st},</if>
+            <if test="grade!=null and grade.trim()!='' ">`grade`=#{grade},</if>
+            <if test="teachmode!=null and teachmode.trim()!='' ">`teachmode`=#{teachmode},</if>
+            <if test="description!=null and description.trim()!='' ">`description`=#{description},</if>
+            <if test="pic!=null and pic.trim()!='' ">`pic`=#{pic},</if>
+            <if test="createDate!=null ">`create_date`=#{createDate},</if>
+            <if test="changeDate!=null">`change_date`=#{changeDate},</if>
+            <if test="createPeople!=null and createPeople.trim()!='' ">`create_people`=#{createPeople},</if>
+            <if test="changePeople!=null and changePeople.trim()!='' ">`change_people`=#{changePeople},</if>
+            <if test="auditStatus!=null and auditStatus.trim()!='' ">`audit_status`=#{auditStatus},</if>
+            <if test="status!=null and status.trim()!='' ">`status`=#{status},</if>
+        </set>
+        <trim prefix="where" prefixOverrides="and">
+            <if test="id!=null">and `id`=#{id}</if>
+        </trim>
+    </update>
+
+    <!--删除课程基础信息-->
+    <delete id="deleteByIds" >
+        delete from
+        `course_base`
+        <trim prefix="where">
+            <if test="ids != null and ids.length > 0 ">`id` in
+                <foreach collection="ids" item="id" index="index" open="(" close=")" separator=",">#{id}</foreach>
+            </if>
+        </trim>
+    </delete>
+</mapper>
