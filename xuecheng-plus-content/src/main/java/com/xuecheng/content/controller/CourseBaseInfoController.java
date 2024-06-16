@@ -86,4 +86,10 @@ public class CourseBaseInfoController {
         courseBaseInfoService.removeCourseBaseInfo(companyId,ids);
         return  RestResponse.success(null);
     }
+
+
+    @GetMapping("/videoModeration")
+    public String videoModerationTest(Long id){
+        return "true";
+    }
 }

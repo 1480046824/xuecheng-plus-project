@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.PostMapping;
  */
 public interface CourseBaseInfoService {
     /**
-     * @Description   查询课程基础信息
+     * <p>查询课程基础信息</p>
      * @param pageParams  分页查询参数
      * @param queryCourseParamsDto 课程查询
     * @return com.xuecheng.base.model.PageResult<com.xuecheng.content.model.CourseBase>

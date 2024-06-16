@@ -1,0 +1,28 @@
+{
+  "groups": [
+    {
+      "name": "minio",
+      "type": "com.xuecheng.media.config.MinioConfig",
+      "sourceType": "com.xuecheng.media.config.MinioConfig"
+    }
+  ],
+  "properties": [
+    {
+      "name": "minio.access-key",
+      "type": "java.lang.String",
+      "sourceType": "com.xuecheng.media.config.MinioConfig"
+    },
+    {
+      "name": "minio.endpoint",
+      "type": "java.lang.String",
+      "description": "获取对应配置文件属性",
+      "sourceType": "com.xuecheng.media.config.MinioConfig"
+    },
+    {
+      "name": "minio.secret-key",
+      "type": "java.lang.String",
+      "sourceType": "com.xuecheng.media.config.MinioConfig"
+    }
+  ],
+  "hints": []
+}
