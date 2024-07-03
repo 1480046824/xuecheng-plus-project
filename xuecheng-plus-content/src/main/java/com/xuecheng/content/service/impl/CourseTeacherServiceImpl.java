@@ -59,6 +59,12 @@ public class CourseTeacherServiceImpl implements CourseTeacherService {
         return courseTeacherMapper.selectById(courseTeacher);
     }
 
+    public CourseTeacher queryCourseTeacherByCourseId(Long courseId){
+        LambdaQueryWrapper<CourseTeacher> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(CourseTeacher::getCourseId,courseId);
+        return courseTeacherMapper.selectById(queryWrapper);
+    }
+
     @Override
     public void removeCourseTeacher(Long[] ids) {
         courseTeacherMapper.deleteByIds(ids);

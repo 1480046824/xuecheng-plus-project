@@ -19,11 +19,14 @@
         <module>../xuecheng-plus-content</module>
         <module>../xuecheng-plus-gateway</module>
         <module>../xuecheng-plus-media</module>
+        <module>../xuecheng-plus-message-sdk</module>
+        <module>../xuecheng-plus-search</module>
     </modules>
 
     <!--统一管理版本号-->
     <properties>
         <java.version>1.8</java.version>
+        <commons-io.version>2.11.0</commons-io.version>
         <mybatis-plus.version>3.5.2</mybatis-plus.version>
         <druid.version>1.2.8</druid.version>
         <fastjson.version>1.2.54</fastjson.version>
@@ -77,6 +80,12 @@
                 <groupId>org.aspectj</groupId>
                 <artifactId>aspectjweaver</artifactId>
                 <version>${aspect.version}</version>
+            </dependency>
+            <!--IOUtils-->
+            <dependency>
+                <groupId>commons-io</groupId>
+                <artifactId>commons-io</artifactId>
+                <version>${commons-io.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

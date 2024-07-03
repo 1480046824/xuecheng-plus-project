@@ -3,6 +3,8 @@ package com.xuecheng.content.model;
 import lombok.Data;
 import lombok.experimental.Accessors;
 
+import java.io.Serializable;
+
 /**
  * @CLassName :   CourseMarket
  * @description : 课程营销信息
@@ -11,7 +13,7 @@ import lombok.experimental.Accessors;
  */
 @Data
 @Accessors(chain = true)
-public class CourseMarket {
+public class CourseMarket implements Serializable {
     /**
      * 主键，课程id
      */

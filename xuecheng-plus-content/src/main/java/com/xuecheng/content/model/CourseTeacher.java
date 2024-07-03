@@ -2,6 +2,7 @@ package com.xuecheng.content.model;
 
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
@@ -14,6 +15,7 @@ import java.time.LocalDateTime;
  */
 @Data
 @TableName("course_teacher")
+@NoArgsConstructor//无参构造函数
 public class CourseTeacher implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -56,4 +58,7 @@ public class CourseTeacher implements Serializable {
     private LocalDateTime createDate;
 
 
+    public CourseTeacher(Long courseId) {
+        this.courseId = courseId;
+    }
 }

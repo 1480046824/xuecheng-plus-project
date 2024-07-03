@@ -5,6 +5,7 @@ import com.xuecheng.base.exception.XueChengPlusException;
 import com.xuecheng.base.model.PageParams;
 import com.xuecheng.base.model.PageResult;
 import com.xuecheng.content.mapper.*;
+import com.xuecheng.content.model.CourseAudit;
 import com.xuecheng.content.model.CourseBase;
 import com.xuecheng.content.model.CourseCategory;
 import com.xuecheng.content.model.CourseMarket;
@@ -44,6 +45,8 @@ public class CourseBaseInfoServiceImpl implements CourseBaseInfoService {
     private CourseTeacherMapper courseTeacherMapper;
     @Autowired
     private TeachplanMapper teachplanMapper;
+    @Autowired
+    private CourseAuditMapper courseAuditMapper;
 
     @Override
     @Transactional(propagation = Propagation.NOT_SUPPORTED)//NOT_SUPPORTED:以非事务方式运行，如果当前存在事务，则把当前事务挂起
@@ -118,6 +121,22 @@ public class CourseBaseInfoServiceImpl implements CourseBaseInfoService {
         CourseCategory courseCategory2 = courseCategoryMapper.selectById(courseBaseInfoDto.getMt());
         courseBaseInfoDto.setMtName(courseCategory2.getName());
         return courseBaseInfoDto;
+    }
+
+    @Override
+    public void saveAuditStatus(Long courseId, String auditStatus, String errorMsg) {
+        //记录课程审核记录
+        CourseAudit courseAudit = new CourseAudit();
+        courseAudit.setCourseId(courseId);
+        courseAudit.setAuditDate(LocalDateTime.now());
+        courseAudit.setAuditMind(errorMsg);
+        courseAudit.setAuditStatus(auditStatus);
+        courseAuditMapper.insert(courseAudit);
+        //更新课程审核状态
+        CourseBase courseBase = new CourseBase();
+        courseBase.setId(courseId);
+        courseBase.setAuditStatus(auditStatus);
+        courseBaseInfoMapper.updateById(courseBase);
     }
 
     @Override

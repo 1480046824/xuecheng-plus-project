@@ -13,4 +13,6 @@ public interface CourseTeacherService {
     void removeCourseTeacher(Long[] ids);
 
     CourseTeacher queryCourseTeacher(CourseTeacher courseTeacher);
+
+    CourseTeacher queryCourseTeacherByCourseId(Long courseId);
 }

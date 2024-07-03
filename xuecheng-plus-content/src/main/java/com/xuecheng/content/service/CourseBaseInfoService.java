@@ -50,4 +50,13 @@ public interface CourseBaseInfoService {
     * @return com.xuecheng.content.model.dto.CourseBaseInfoDto
     */
     CourseBaseInfoDto queryCourseInfo(Long id);
+
+    /**
+    * 保存审核状态
+    * @param courseId 课程id
+ 	* @param auditStatus 审核状态
+	* @param errorMsg 错误消息
+    * @return void
+    */
+    void saveAuditStatus(Long courseId, String auditStatus, String errorMsg);
 }
