@@ -18,6 +18,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cloud.context.config.annotation.RefreshScope;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Component;
 
 import java.io.File;
@@ -52,6 +53,8 @@ public class CourseTask extends MessageProcessAbstract {
     private SearchServiceClient searchServiceClient;
     @Autowired
     private CoursePublishMapper coursePublishMapper;
+    @Autowired
+    private RedisTemplate<String,Object> redisTemplate;
     /**
      * 课程审核任务
      *
@@ -133,7 +136,16 @@ public class CourseTask extends MessageProcessAbstract {
     }
     //添加缓存
     private void saveCourseCache(MqMessage mqMessage, long courseId) {
-
+        //做任务幂等性处理
+        Long taskId = mqMessage.getId();
+        if(mqMessageService.getStageThree(taskId) > 0){
+            log.debug("课程缓存已写入，无需执行...");
+            return;
+        }
+        //添加课程缓存
+        redisTemplate.opsForValue().set("course_publish_"+courseId,coursePublishService.getCoursePublish(courseId));
+        //完成本阶段的任务
+        mqMessageService.completedStageThree(taskId);
     }
 
     //添加课程索引
